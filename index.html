@@ -40,6 +40,8 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
 .button-dark:hover { background: #fff; color: var(--ink); }
 .button-acid { background: var(--acid); color: #000; border-color: var(--acid); }
 .button-acid:hover { background: #b8e600; border-color: #b8e600; }
+.button-line { background: transparent; color: #fff; border-color: #fff; }
+.button-line:hover { background: #fff; color: #000; }
 .dark .button-dark { background: transparent; border-color: #fff; color: #fff; }
 .dark .button-dark:hover { background: #fff; color: #000; }
 .text-link { font: 10px var(--mono); text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid currentColor; padding: 6px 0 4px; display: inline-flex; align-items: center; gap: 6px; }
@@ -134,6 +136,18 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
 .project-img img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
 .project:hover .project-img img { transform: scale(1.04); }
 .project-img.contain img { object-fit: contain; }
+.featured-img model-viewer, .project-img model-viewer { display: block; width: 100%; height: 100%; background: transparent; --poster-color: transparent; cursor: grab; }
+.featured-img model-viewer:active, .project-img model-viewer:active { cursor: grabbing; }
+.project-img.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.project-img.duo model-viewer:last-child { animation-delay: -2.2s; }
+@media (max-width: 640px) {
+  .project-img.duo { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .project-img.duo model-viewer { aspect-ratio: 4 / 3; height: auto; }
+}
+/* 3D boards float gently instead of spinning */
+@keyframes board-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.featured-img model-viewer, .project-img model-viewer { animation: board-hover 4.5s ease-in-out infinite; }
+.project:nth-child(even) .project-img model-viewer { animation-delay: -2.2s; }
 .project-copy { display: flex; flex-direction: column; gap: 16px; }
 .project-meta { display: flex; gap: 14px; color: #999; }
 .project-meta span:first-child { color: var(--acid); }
@@ -249,10 +263,12 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track, .hero-word, .fade, .shape { animation: none; opacity: 1; }
+  .featured-img model-viewer, .project .project-img model-viewer, .project:nth-child(even) .project-img model-viewer { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .featured:hover .featured-img img, .project:hover .project-img img, .about-photo:hover img { transform: none; }
 }
 </style>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body class="no-js">
 
@@ -328,7 +344,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
       <p class="lead reveal">Every project below is a PCB I designed in KiCad, from schematic to layout. Most of them are open source, so you can learn from them, build them or make them better.</p>
 
       <article class="featured reveal">
-        <div class="featured-img"><img src="img/elyssa.webp" alt="Elyssa ESP32-S3 dev board render" width="1400" height="1050" loading="lazy" /></div>
+        <div class="featured-img"><model-viewer src="3d/elyssa.glb" poster="img/elyssa.webp" alt="Elyssa ESP32-S3 dev board render (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
         <div class="featured-copy">
           <small class="mono">The first Tunisian dev board · 2026</small>
           <h3>Elyssa</h3>
@@ -337,7 +353,8 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
             <li>ESP32-S3FN8</li><li>240 MHz dual-core</li><li>USB-C</li><li>Qwiic</li><li>KiCad</li>
           </ul>
           <div class="actions">
-            <a class="button button-acid" href="https://www.moovma.tn/elyssa" target="_blank" rel="noopener noreferrer">Discover Elyssa ↗</a>
+            <a class="button button-acid" href="https://www.moovma.tn/preorder" target="_blank" rel="noopener noreferrer">Pre-order Elyssa ↗</a>
+            <a class="button button-line" href="https://www.moovma.tn/elyssa" target="_blank" rel="noopener noreferrer">Discover Elyssa ↗</a>
             <a class="text-link" href="https://github.com/moovma/Elyssa-dev-board" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
           </div>
         </div>
@@ -345,7 +362,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
 
       <ol class="projects">
         <li class="project reveal">
-          <div class="project-img"><img src="img/bldc-foc.webp" alt="BLDC FOC motor controller PCB render" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img"><model-viewer src="3d/bldc-foc.glb" poster="img/bldc-foc.webp" alt="BLDC FOC motor controller PCB render (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>02</span><span>2026 · Motor control</span></div>
             <h3>BLDC FOC Motor Controller</h3>
@@ -357,7 +374,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
         </li>
 
         <li class="project reveal">
-          <div class="project-img"><img src="img/eurobot-motherboard.webp" alt="Eurobot navigation motherboard render with two plug-in motor driver boards" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img"><model-viewer src="3d/eurobot.glb" poster="img/eurobot-motherboard.webp" alt="Eurobot navigation motherboard render with two plug-in motor driver boards (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>03</span><span>2026 · Robotics · IEEE RAS INSAT</span></div>
             <h3>Eurobot Navigation Motherboard</h3>
@@ -368,7 +385,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
         </li>
 
         <li class="project reveal">
-          <div class="project-img"><img src="img/motor-drivers.webp" alt="Two robotics motor driver boards side by side" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img duo"><model-viewer src="3d/driver-single.glb" alt="Single BTS7930 motor driver board (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer><model-viewer src="3d/driver-dual.glb" alt="Dual BTS7930 motor driver board (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>04</span><span>2026 · Robotics · Made with JLCPCB</span></div>
             <h3>Robotics Motor Drivers, <em>made to sell</em></h3>
@@ -380,7 +397,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
         </li>
 
         <li class="project reveal">
-          <div class="project-img"><img src="img/actuator-tester.webp" alt="Actuator tester PCB with eight switched outputs and four stepper driver slots" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img"><model-viewer src="3d/actuator-tester.glb" poster="img/actuator-tester.webp" alt="Actuator tester PCB with eight switched outputs and four stepper driver slots (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>05</span><span>2026 · Test equipment · IEEE INSAT</span></div>
             <h3>Actuator Tester</h3>
@@ -391,7 +408,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
         </li>
 
         <li class="project reveal">
-          <div class="project-img"><img src="img/nilm-controller.webp" alt="NILM smart power controller PCB render with 12 relays" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img"><model-viewer src="3d/nilm.glb" poster="img/nilm-controller.webp" alt="NILM smart power controller PCB render with 12 relays (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>06</span><span>2026 · Energy · Moovma</span></div>
             <h3>NILM Smart Power Controller</h3>
@@ -403,7 +420,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
         </li>
 
         <li class="project reveal">
-          <div class="project-img"><img src="img/smart-switch.webp" alt="Round ESP32-C3 smart switch PCB render" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img"><model-viewer src="3d/smart-switch.glb" poster="img/smart-switch.webp" alt="Round ESP32-C3 smart switch PCB render (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>07</span><span>2026 · Home automation · Moovma</span></div>
             <h3>ESP32-C3 Smart Switch</h3>
@@ -415,7 +432,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
         </li>
 
         <li class="project reveal">
-          <div class="project-img"><img src="img/robotic-arm.webp" alt="6-axis robotic arm controller PCB render" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img"><model-viewer src="3d/robotic-arm.glb" poster="img/robotic-arm.webp" alt="6-axis robotic arm controller PCB render (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>08</span><span>2026 · Robotics</span></div>
             <h3>6-Axis Robotic Arm Controller</h3>
@@ -427,7 +444,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
         </li>
 
         <li class="project reveal">
-          <div class="project-img"><img src="img/smart-wristband.webp" alt="Smart health wristband PCB render" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img"><model-viewer src="3d/wristband.glb" poster="img/smart-wristband.webp" alt="Smart health wristband PCB render (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>09</span><span>2026 · Wearables</span></div>
             <h3>Smart Health Wristband</h3>
@@ -439,7 +456,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
         </li>
 
         <li class="project reveal">
-          <div class="project-img"><img src="img/synthewi.webp" alt="Synthewi portable synthesizer PCB render" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img"><model-viewer src="3d/synthewi.glb" poster="img/synthewi.webp" alt="Synthewi portable synthesizer PCB render (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>10</span><span>2026 · Audio</span></div>
             <h3>Synthewi, <em>a pocket synth</em></h3>
@@ -451,7 +468,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
         </li>
 
         <li class="project reveal">
-          <div class="project-img"><img src="img/tuni-boy.webp" alt="Tuni Boy handheld retro console render" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img"><model-viewer src="3d/tuni-boy.glb" poster="img/tuni-boy.webp" alt="Tuni Boy handheld retro console render (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>11</span><span>2026 · Gaming</span></div>
             <h3>Tuni Boy, <em>retro handheld</em></h3>
@@ -463,7 +480,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
         </li>
 
         <li class="project reveal">
-          <div class="project-img"><img src="img/robot-esp32.webp" alt="Custom ESP32-C3 robot PCB render" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img"><model-viewer src="3d/robot-esp32.glb" poster="img/robot-esp32.webp" alt="Custom ESP32-C3 robot PCB render (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>12</span><span>2025 · Robotics</span></div>
             <h3>ESP32 Robot Controller PCB</h3>
@@ -475,7 +492,7 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
         </li>
 
         <li class="project reveal">
-          <div class="project-img"><img src="img/fm-radio.webp" alt="FM radio receiver PCB render with speaker and tuning knob" width="1400" height="1050" loading="lazy" /></div>
+          <div class="project-img"><model-viewer src="3d/fm-radio.glb" poster="img/fm-radio.webp" alt="FM radio receiver PCB render with speaker and tuning knob (3D, drag to rotate)" loading="lazy" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" exposure="1.1" shadow-intensity="0" camera-orbit="-25deg 55deg auto"></model-viewer></div>
           <div class="project-copy">
             <div class="project-meta mono"><span>13</span><span>2025 · RF &amp; analog</span></div>
             <h3>FM Radio Receiver</h3>
@@ -608,6 +625,19 @@ h2 { font-size: clamp(34px, 4.6vw, 64px); }
 (function () {
   document.body.classList.remove('no-js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 3D boards: a plain mouse wheel keeps scrolling the page; Ctrl+wheel or a pinch zooms a little
+  document.querySelectorAll('model-viewer').forEach(function (m) {
+    m.addEventListener('wheel', function (e) { if (!e.ctrlKey) e.stopPropagation(); }, true);
+    // zoom limits: 75% to 125% of the framed distance, no lens zoom on top
+    m.addEventListener('load', function () {
+      var r = m.getCameraOrbit().radius;
+      m.minCameraOrbit = 'auto auto ' + (r * 0.75) + 'm';
+      m.maxCameraOrbit = 'auto auto ' + (r * 1.25) + 'm';
+      m.minFieldOfView = m.getFieldOfView() + 'deg';
+    }, { once: true });
+  });
+
 
   // Marquee (same idea as the Moovma home page)
   var words = ['PCB design', 'Motor control', 'ESP32-S3', 'STM32', 'RP2040', 'Wearables', 'Open source', 'Proudly Tunisian'];
